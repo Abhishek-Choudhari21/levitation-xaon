@@ -1,42 +1,346 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
+/* RESET */
 * {
   box-sizing: border-box;
-  padding: 0;
+}
+
+h1, h2, h3, p, label {
   margin: 0;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+body {
+  margin: 0;
+  background: #0f0f0f;
+  font-family: Poppins, system-ui, sans-serif;
+  color: #ffffff;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+/* MAIN WRAPPER */
+main {
+  width: 1440px;
+  margin: 0 auto;
+  position: relative;
 }
+
+/* ================= HEADER ================= */
+.header {
+  height: 64px;
+  padding: 8px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(31, 31, 31, 1);
+  border-bottom: 1px solid rgba(44, 44, 44, 0.49);
+  backdrop-filter: blur(32px);
+}
+
+.brand-main {
+  font-family: "Canva Sans", system-ui, sans-serif;
+  font-size: 20px;
+  line-height: 160%;
+  text-transform: lowercase;
+}
+
+.brand-sub {
+  display: block;
+  font-family: "Canva Sans", system-ui, sans-serif;
+  font-size: 10px;
+  line-height: 160%;
+  text-transform: lowercase;
+}
+
+.login-btn {
+  height: 41px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: linear-gradient(90.12deg, #292c20 -6.53%, #ccf575 0.64%);
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  color: #000;
+}
+
+/* ================= HERO ================= */
+.hero {
+  display: grid;
+  grid-template-columns: 496px 830px;
+  gap: 300px;
+  padding-top: 60px;       /* FIXED */
+  padding-left: 80px;
+}
+
+/* ================= FORM ================= */
+.form-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;               /* FIXED */
+}
+
+.form-title {
+  font-family: Pretendard, system-ui, sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 113%;
+  margin-bottom: 4px;
+}
+
+.form-desc {
+  font-family: Mukta, sans-serif;
+  font-size: 20px;
+  line-height: 30px;
+  color: #a7a7a7;
+  width: 500px;
+  margin-bottom: 1px;
+}
+
+/* FORM FIELD */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;               /* FIXED */
+}
+
+.field label {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.field input {
+  height: 44px;           /* FIXED */
+  padding: 0 12px;
+  background: #1c1c1c;
+  border: 1px solid #2c2c2c;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.field input::placeholder {
+  color: #707070;
+}
+
+.field small {
+  font-size: 14px;
+  color: #b8b8b8;
+  margin-top: 2px;
+}
+
+/* ================= BUTTON ================= */
+.next-btn {
+  width: fit-content;
+  height: 48.87px;
+  padding: 14.94px 19.91px;
+  border-radius: 7.47px;
+  background: linear-gradient(90.12deg, #141414 -6.53%, #303030 0.64%);
+  color: #ccf575;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* ================= IMAGE PANEL ================= */
+.image-panel {
+  width: 604px;
+  height: 500px;
+  border-top-left-radius: 60px;
+  border-bottom-left-radius: 60px;
+  background-image: url("/form-image.jpg");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden; 
+}
+
+
+/* ================= BLUR ELLIPSES ================= */
+.ellipse-blue {
+  position: absolute;
+  width: 234px;
+  height: 226px;
+  background: rgba(79, 89, 168, 1);
+  filter: blur(300px);
+  top: 170px;
+  right: -60px;
+}
+
+.ellipse-green {
+  position: absolute;
+  width: 220px;
+  height: 256px;
+  background: rgba(204, 245, 117, 1);
+  filter: blur(300px);
+  bottom: -100px;
+  left: -80px;
+}
+.ellipse-green-left {
+  position: absolute;
+  width: 220.18px;          /* Figma: 220.1796 */
+  height: 256.89px;         /* Figma: 256.8879 */
+  background: rgba(204, 245, 117, 1);
+  opacity: 0.43;
+  filter: blur(180px);      /* Blur required to match glow */
+  bottom: -60px;            /* Figma bottom overflow */
+  left: -64.61px;           /* Figma left offset */
+  pointer-events: none;
+}
+/* BRAND WRAPPER */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* LOGO IMAGE */
+.brand-logo {
+  width: 200px;     /* Figma: 39x39 */
+  height: 139px;
+  object-fit: contain;
+}
+
+/* TEXT WRAPPER */
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+/* ================= FORM 2 ================= */
+
+.form-two {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- HEADING ---------- */
+.form-two .form-title {
+  margin-bottom: 1px; /* Figma spacing */
+}
+
+.form-two .form-desc {
+  margin-bottom: 1px; /* Space before first section */
+}
+
+/* ---------- GROUP (RADIO / COPY / MESSAGE) ---------- */
+.group {
+  width: 496px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;               /* Label → input spacing */
+  margin-bottom: 1px;   /* Section spacing (Figma) */
+}
+
+/* ---------- LABEL ---------- */
+.label {
+  font-size: 16px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+/* ---------- HELPER TEXT ---------- */
+.helper {
+  font-size: 14px;
+  color: #b8b8b8;
+  margin-top: 6px;
+}
+
+/* ---------- RADIO BUTTONS ---------- */
+.radio-row {
+  display: flex;
+  gap: 8px;
+}
+
+.radio-btn {
+  width: 102px;
+  height: 44px;
+  background: #1c1c1c;
+  border: 1px solid #2c2c2c;
+  border-radius: 6px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.radio-btn.active {
+  background: #ccf575;
+  color: #000;
+}
+
+/* ---------- COPY CODE BOX ---------- */
+.copy-box {
+  width: 496px;
+  height: 60px;
+  padding: 20px 16px;
+  background: #202020;
+  border: 1px solid #424647;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.copy-btn {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+/* ---------- MESSAGE TEXTAREA ---------- */
+.message-box {
+  width: 496px;
+  height: 108px;
+  padding: 16px;
+  background: #1c1c1c;
+  border: 1px solid #2c2c2c;
+  border-radius: 6px;
+  color: #ffffff;
+  resize: none;
+}
+
+.message-box::placeholder {
+  color: #707070;
+}
+
+/* ---------- ACTION BUTTONS ---------- */
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 0px;
+}
+
+.btn-back {
+  height: 48.87px;
+  padding: 14.94px 19.91px;
+  border-radius: 7.47px;
+  background: transparent;
+  border: 1px solid #2c2c2c;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.btn-submit {
+  height: 48.87px;
+  padding: 14.94px 19.91px;
+  border-radius: 7.47px;
+  background: linear-gradient(90.12deg, #141414 -6.53%, #303030 0.64%);
+  color: #ccf575;
+  border: none;
+  cursor: pointer;
+}
+
+/* ================= FORM TWO – ELLIPSE 5 ================= */
+.ellipse-green-right {
+  position: absolute;
+  width: 220.18px;
+  height: 256.89px;
+  background: rgba(204, 245, 117, 1);
+  opacity: 0.43;
+  filter: blur(300px);
+
+  /* Figma position */
+  bottom: -60px;
+  left: -40px;
+
+  z-index: 1;
+  pointer-events: none;
+}
+
